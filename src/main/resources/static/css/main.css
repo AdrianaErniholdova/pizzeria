@@ -1,0 +1,13 @@
+.pizza-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.pizza-img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f1f1;
+    font-size: 4rem;
+}

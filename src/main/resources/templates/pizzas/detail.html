@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title th:text="${pizza.name}">Pizza</title>
+</head>
+<body>
+
+<section layout:fragment="content">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/pizzas}">Ponuka</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${pizza.name}">Pizza</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <img th:if="${pizza.imageUrl != null}" th:src="${pizza.imageUrl}" th:alt="${pizza.name}"
+                 class="img-fluid rounded shadow-sm">
+            <div th:if="${pizza.imageUrl == null}" class="pizza-img pizza-img-placeholder rounded">🍕</div>
+        </div>
+
+        <div class="col-md-7">
+            <h1 th:text="${pizza.name}">Margherita</h1>
+
+            <p>
+                <span th:each="tag : ${pizza.tags}" th:if="${!tag.deleted}"
+                      class="badge text-bg-secondary me-1" th:text="${tag.name}">Vegetariánska</span>
+            </p>
+
+            <p th:text="${pizza.description}">Popis pizze</p>
+
+            <h2 class="h5 mt-4">Základ</h2>
+            <p>
+                <span th:each="i : ${pizza.ingredients}" th:if="${i.baseType != null}"
+                      th:text="${i.name}">Paradajková omáčka</span>
+            </p>
+
+            <h2 class="h5">Ingrediencie</h2>
+            <ul class="list-unstyled">
+                <li th:each="i : ${pizza.ingredients}" th:if="${i.baseType == null and !i.deleted}">
+                    <span th:text="${i.name}">Mozzarella</span>
+                    <span class="badge text-bg-light border ms-1" th:text="${i.dietaryType.label}">Vegetariánska</span>
+                </li>
+            </ul>
+
+            <h2 class="h5 mt-4">Veľkosti a ceny</h2>
+            <table class="table table-sm align-middle">
+                <thead>
+                <tr>
+                    <th>Veľkosť</th>
+                    <th>Priemer</th>
+                    <th class="text-end">Cena</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${pizza.activeVariants}">
+                    <td th:text="${v.pizzaSize.name}">Malá</td>
+                    <td><span th:text="${v.pizzaSize.diameterCm}">24</span> cm</td>
+                    <td class="text-end">
+                        <span th:text="${#numbers.formatDecimal(v.price, 1, 'WHITESPACE', 2, 'COMMA')}">5,90</span> €
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

@@ -4,7 +4,10 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import java.math.BigDecimal;
+import java.util.Comparator;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -111,5 +114,19 @@ public class Pizza extends SoftDeletableEntity {
     public void addVariant(PizzaVariant variant) {
         variants.add(variant);
         variant.setPizza(this);
+    }
+
+    public List<PizzaVariant> getActiveVariants() {
+        return variants.stream()
+                .filter(v -> !v.isDeleted() && !v.getPizzaSize().isDeleted())
+                .sorted(Comparator.comparingInt(v -> v.getPizzaSize().getDiameterCm()))
+                .toList();
+    }
+
+    public BigDecimal getMinPrice() {
+        return getActiveVariants().stream()
+                .map(PizzaVariant::getPrice)
+                .min(Comparator.naturalOrder())
+                .orElse(null);
     }
 }

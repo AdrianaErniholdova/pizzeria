@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer" class="bg-dark text-light py-3 mt-auto">
+    <div class="container text-center small">
+        &copy; <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> Pizzeria. Všetky práva vyhradené.
+    </div>
+</footer>
+
+</body>
+</html>

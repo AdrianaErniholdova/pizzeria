@@ -11,7 +11,7 @@ import java.util.Optional;
 
 public interface PizzaRepository extends JpaRepository<Pizza, Long> {
 
-    @EntityGraph(attributePaths = {"tags", "variants"})
+    @EntityGraph(attributePaths = {"tags", "variants", "variants.pizzaSize"})
     @Query("""
             SELECT DISTINCT p FROM Pizza p
             LEFT JOIN p.tags t
