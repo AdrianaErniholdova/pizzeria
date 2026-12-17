@@ -14,7 +14,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "orders")
-public class CustomerOrder extends SoftDeletableEntity {
+public class CustomerOrder {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -124,22 +124,18 @@ public class CustomerOrder extends SoftDeletableEntity {
         this.totalPrice = totalPrice;
     }
 
-    @Override
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    @Override
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
 
-    @Override
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
     }
 
-    @Override
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
