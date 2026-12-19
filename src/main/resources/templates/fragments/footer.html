@@ -2,9 +2,19 @@
 <html lang="sk" xmlns:th="http://www.thymeleaf.org">
 <body>
 
-<footer th:fragment="footer" class="bg-dark text-light py-3 mt-auto">
-    <div class="container text-center small">
-        &copy; <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> Pizzeria. Všetky práva vyhradené.
+<footer th:fragment="footer" class="site-footer">
+    <svg class="footer-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0L1440 0L1440 38C1330 70 1240 20 1100 44C960 68 880 18 720 46C560 74 470 22 330 48C200 70 90 30 0 56Z"/>
+    </svg>
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img th:src="@{/images/logo.webp}" alt="">
+            <span>Pizzeria Konštantína<br>Filozofa v Nitre</span>
+        </div>
+        <div class="footer-info">
+            Rozvoz po Nitre<br>
+            [TELEFÓN] · [ULICA 1], Nitra
+        </div>
     </div>
 </footer>
 
