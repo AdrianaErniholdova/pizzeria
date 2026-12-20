@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Prihlásenie – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="auth-section">
+    <div class="auth-card">
+        <h1>Prihlásenie</h1>
+
+        <div class="auth-alert auth-alert-error" th:if="${loginError}">
+            Nesprávny e-mail alebo heslo.
+        </div>
+        <div class="auth-alert auth-alert-ok" th:if="${logoutSuccess}">
+            Boli ste úspešne odhlásení.
+        </div>
+        <div class="auth-alert auth-alert-ok" th:if="${registerSuccess}">
+            Registrácia prebehla úspešne. Teraz sa môžete prihlásiť.
+        </div>
+
+        <form th:action="@{/auth/login}" method="post">
+            <div class="mb-3">
+                <label for="email" class="form-label">E-mail</label>
+                <input type="email" class="form-control" id="email" name="email" autocomplete="email" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">Heslo</label>
+                <input type="password" class="form-control" id="password" name="password" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Prihlásiť sa</button>
+        </form>
+
+        <p class="auth-switch">
+            Nemáte účet?
+            <a th:href="@{/auth/register}">Zaregistrujte sa</a>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
