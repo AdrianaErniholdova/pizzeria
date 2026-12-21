@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Adresa – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="auth-section">
+    <div class="auth-card">
+        <h1 th:text="${addressForm.id == null} ? 'Nová adresa' : 'Úprava adresy'"></h1>
+
+        <form th:action="${addressForm.id == null}
+                  ? @{/profile/addresses}
+                  : @{|/profile/addresses/${addressForm.id}|}"
+              th:object="${addressForm}" method="post" novalidate>
+
+            <div class="mb-3">
+                <label for="street" class="form-label">Ulica</label>
+                <input type="text" class="form-control" id="street" th:field="*{street}"
+                       th:classappend="${#fields.hasErrors('street')} ? 'is-invalid'" autocomplete="address-line1">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('street')}" th:errors="*{street}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="houseNumber" class="form-label">Číslo domu</label>
+                <input type="text" class="form-control" id="houseNumber" th:field="*{houseNumber}"
+                       th:classappend="${#fields.hasErrors('houseNumber')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('houseNumber')}" th:errors="*{houseNumber}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="city" class="form-label">Mesto</label>
+                <input type="text" class="form-control" id="city" th:field="*{city}"
+                       th:classappend="${#fields.hasErrors('city')} ? 'is-invalid'" autocomplete="address-level2">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="zipCode" class="form-label">PSČ</label>
+                <input type="text" class="form-control" id="zipCode" th:field="*{zipCode}"
+                       th:classappend="${#fields.hasErrors('zipCode')} ? 'is-invalid'" placeholder="949 01" autocomplete="postal-code">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('zipCode')}" th:errors="*{zipCode}"></div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input type="checkbox" class="form-check-input" id="defaultAddress" th:field="*{defaultAddress}">
+                <label for="defaultAddress" class="form-check-label">Nastaviť ako predvolenú adresu</label>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-outline-secondary" th:href="@{/profile}">Späť</a>
+                <button type="submit" class="btn btn-primary"
+                        th:text="${addressForm.id == null} ? 'Uložiť adresu' : 'Uložiť zmeny'"></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,13 +1,18 @@
 package sk.ukf.pizzeria.service;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import sk.ukf.pizzeria.dto.auth.RegistrationForm;
+import sk.ukf.pizzeria.dto.profile.ChangePasswordForm;
+import sk.ukf.pizzeria.dto.profile.ProfileForm;
 import sk.ukf.pizzeria.entity.Role;
 import sk.ukf.pizzeria.entity.User;
 import sk.ukf.pizzeria.exception.EmailAlreadyExistsException;
+import sk.ukf.pizzeria.exception.InvalidPasswordException;
 import sk.ukf.pizzeria.exception.PasswordMismatchException;
+import sk.ukf.pizzeria.exception.ResourceNotFoundException;
 import sk.ukf.pizzeria.repository.RoleRepository;
 import sk.ukf.pizzeria.repository.UserRepository;
 
@@ -50,5 +55,49 @@ public class UserService {
         user.getRoles().add(customerRole);
 
         userRepository.save(user);
+    }
+
+    @PreAuthorize("hasRole('CUSTOMER') and @userPermission.checkSelf(#userId, authentication)")
+    public ProfileForm findProfileForm(Long userId) {
+        User user = findActiveUser(userId);
+
+        ProfileForm form = new ProfileForm();
+        form.setFirstName(user.getFirstName());
+        form.setLastName(user.getLastName());
+        form.setPhone(user.getPhone());
+
+        return form;
+    }
+
+    @Transactional
+    @PreAuthorize("hasRole('CUSTOMER') and @userPermission.checkSelf(#userId, authentication)")
+    public void updateProfile(Long userId, ProfileForm form) {
+        User user = findActiveUser(userId);
+
+        user.setFirstName(form.getFirstName());
+        user.setLastName(form.getLastName());
+        user.setPhone(form.getPhone());
+    }
+
+    @Transactional
+    @PreAuthorize("hasRole('CUSTOMER') and @userPermission.checkSelf(#userId, authentication)")
+    public void changePassword(Long userId, ChangePasswordForm form) {
+        User user = findActiveUser(userId);
+
+        if (!passwordEncoder.matches(form.getCurrentPassword(), user.getPassword())) {
+            throw new InvalidPasswordException();
+        }
+
+        if (form.getNewPassword() != null && form.getConfirmNewPassword() != null
+                && !form.getNewPassword().equals(form.getConfirmNewPassword())) {
+            throw new PasswordMismatchException();
+        }
+
+        user.setPassword(passwordEncoder.encode(form.getNewPassword()));
+    }
+
+    private User findActiveUser(Long userId) {
+        return userRepository.findByIdAndDeletedAtIsNull(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("Používateľ s ID " + userId + " neexistuje"));
     }
 }

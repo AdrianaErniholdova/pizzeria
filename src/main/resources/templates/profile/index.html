@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Môj profil – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="profile-section">
+    <div class="profile-inner">
+
+        <div class="auth-card profile-card">
+            <h2>Osobné údaje</h2>
+
+            <div class="auth-alert auth-alert-ok" th:if="${profileSuccess}">Údaje boli uložené.</div>
+
+            <form th:action="@{/profile}" th:object="${profileForm}" method="post" novalidate>
+                <div class="mb-3">
+                    <label for="email" class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="email" th:value="${email}" readonly>
+                </div>
+
+                <div class="mb-3">
+                    <label for="firstName" class="form-label">Meno</label>
+                    <input type="text" class="form-control" id="firstName" th:field="*{firstName}"
+                           th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'" autocomplete="given-name">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="lastName" class="form-label">Priezvisko</label>
+                    <input type="text" class="form-control" id="lastName" th:field="*{lastName}"
+                           th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'" autocomplete="family-name">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="phone" class="form-label">Telefón</label>
+                    <input type="tel" class="form-control" id="phone" th:field="*{phone}"
+                           th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'" placeholder="+421900123456" autocomplete="tel">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Uložiť zmeny</button>
+            </form>
+        </div>
+
+        <div class="auth-card profile-card">
+            <h2>Zmena hesla</h2>
+
+            <div class="auth-alert auth-alert-ok" th:if="${passwordSuccess}">Heslo bolo zmenené.</div>
+
+            <form th:action="@{/profile/password}" th:object="${passwordForm}" method="post" novalidate>
+                <div class="mb-3">
+                    <label for="currentPassword" class="form-label">Aktuálne heslo</label>
+                    <input type="password" class="form-control" id="currentPassword" th:field="*{currentPassword}"
+                           th:classappend="${#fields.hasErrors('currentPassword')} ? 'is-invalid'" autocomplete="current-password">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('currentPassword')}" th:errors="*{currentPassword}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="newPassword" class="form-label">Nové heslo</label>
+                    <input type="password" class="form-control" id="newPassword" th:field="*{newPassword}"
+                           th:classappend="${#fields.hasErrors('newPassword')} ? 'is-invalid'" autocomplete="new-password">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="confirmNewPassword" class="form-label">Zopakujte nové heslo</label>
+                    <input type="password" class="form-control" id="confirmNewPassword" th:field="*{confirmNewPassword}"
+                           th:classappend="${#fields.hasErrors('confirmNewPassword')} ? 'is-invalid'" autocomplete="new-password">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('confirmNewPassword')}" th:errors="*{confirmNewPassword}"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Zmeniť heslo</button>
+            </form>
+        </div>
+
+        <div class="auth-card profile-card profile-card-wide">
+            <div class="profile-card-head">
+                <h2>Moje adresy</h2>
+                <a class="btn btn-primary" th:href="@{/profile/addresses/new}">Pridať adresu</a>
+            </div>
+
+            <div class="auth-alert auth-alert-ok" th:if="${addressSuccess}" th:text="${addressSuccess}"></div>
+
+            <p th:if="${#lists.isEmpty(addresses)}">Zatiaľ nemáte uloženú žiadnu adresu.</p>
+
+            <ul class="address-list" th:unless="${#lists.isEmpty(addresses)}">
+                <li class="address-item" th:each="address : ${addresses}">
+                    <div class="address-text">
+                        <strong th:text="${address.street + ' ' + address.houseNumber}"></strong>
+                        <span th:text="${address.zipCode + ' ' + address.city}"></span>
+                        <span class="address-badge" th:if="${address.defaultAddress}">Predvolená</span>
+                    </div>
+                    <div class="address-actions">
+                        <form th:unless="${address.defaultAddress}"
+                              th:action="@{|/profile/addresses/${address.id}/default|}" method="post">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Nastaviť ako predvolenú</button>
+                        </form>
+                        <a class="btn btn-outline-secondary btn-sm"
+                           th:href="@{|/profile/addresses/${address.id}/edit|}">Upraviť</a>
+                        <form th:action="@{|/profile/addresses/${address.id}/delete|}" method="post">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Odstrániť</button>
+                        </form>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
