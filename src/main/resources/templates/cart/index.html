@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Košík – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="cart-section">
+    <div class="cart-inner">
+
+        <div class="cart-main">
+            <h1>Košík</h1>
+
+            <div class="auth-alert auth-alert-ok" th:if="${cartSuccess}" th:text="${cartSuccess}"></div>
+            <div class="auth-alert auth-alert-error" th:if="${cartError}" th:text="${cartError}"></div>
+
+            <div class="auth-card cart-card" th:if="${cart.empty}">
+                <h2>Váš košík je prázdny</h2>
+                <p>Vyberte si niečo z našej ponuky.</p>
+                <a class="btn btn-primary" th:href="@{/pizzas}">Prejsť na ponuku</a>
+            </div>
+
+            <ul class="cart-list" th:unless="${cart.empty}">
+                <li class="cart-item" th:each="item : ${cart.items}"
+                    th:classappend="${!item.available} ? 'cart-item-unavailable'">
+                    <div class="cart-item-photo">
+                        <img th:if="${item.imageUrl != null}" th:src="${item.imageUrl}" alt="">
+                    </div>
+
+                    <div class="cart-item-info">
+                        <a class="cart-item-name" th:href="@{|/pizzas/${item.pizzaSlug}|}" th:text="${item.pizzaName}">Margherita</a>
+                        <span class="cart-item-meta">
+                            <span th:text="${item.sizeName}">Stredná</span> ·
+                            <span th:text="${item.diameterCm}">32</span> cm ·
+                            <span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'WHITESPACE', 2, 'COMMA')}">7,90</span> €
+                        </span>
+                        <span class="cart-item-warning" th:unless="${item.available}">
+                            Táto položka už nie je v ponuke. Odstráňte ju z košíka.
+                        </span>
+                    </div>
+
+                    <form class="cart-item-qty" th:if="${item.available}"
+                          th:action="@{|/cart/items/${item.itemId}|}" method="post">
+                        <div class="qty">
+                            <button type="button" class="qty-btn" data-qty-step="-1" aria-label="Menej"
+                                    th:disabled="${item.quantity <= 1}">−</button>
+                            <input type="number" name="quantity" class="qty-input" data-autosubmit
+                                   th:value="${item.quantity}" min="1" max="20" aria-label="Množstvo">
+                            <button type="button" class="qty-btn" data-qty-step="1" aria-label="Viac"
+                                    th:disabled="${item.quantity >= 20}">+</button>
+                        </div>
+                    </form>
+
+                    <div class="cart-item-total" th:if="${item.available}">
+                        <span th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')}">15,80</span> €
+                    </div>
+
+                    <form class="cart-item-remove" th:action="@{|/cart/items/${item.itemId}/delete|}" method="post">
+                        <button type="submit" class="cart-item-remove-btn" aria-label="Odstrániť z košíka" title="Odstrániť">×</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+
+        <aside class="auth-card cart-summary" th:unless="${cart.empty}">
+            <h2>Súhrn</h2>
+            <div class="cart-summary-row">
+                <span>Počet kusov</span>
+                <strong th:text="${cart.totalUnits}">2</strong>
+            </div>
+            <div class="cart-summary-row cart-summary-total">
+                <span>Spolu</span>
+                <strong><span th:text="${#numbers.formatDecimal(cart.total, 1, 'WHITESPACE', 2, 'COMMA')}">15,80</span> €</strong>
+            </div>
+            <p class="cart-summary-note" th:if="${cart.hasUnavailableItems}">
+                Nedostupné položky sa do ceny nezapočítavajú.
+            </p>
+            <button type="button" class="btn btn-primary w-100" disabled>Dokončiť objednávku</button>
+            <a class="cart-summary-link" th:href="@{/pizzas}">Pokračovať v nákupe</a>
+        </aside>
+
+    </div>
+</div>
+
+</body>
+</html>
