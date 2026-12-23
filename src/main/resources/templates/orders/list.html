@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Moje objednávky – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="orders-section">
+    <div class="orders-inner">
+        <h1>Moje objednávky</h1>
+
+        <div class="auth-card cart-card" th:if="${#lists.isEmpty(orders)}">
+            <h2>Zatiaľ nemáte žiadne objednávky</h2>
+            <a class="btn btn-primary" th:href="@{/pizzas}">Prejsť na ponuku</a>
+        </div>
+
+        <ul class="order-list" th:unless="${#lists.isEmpty(orders)}">
+            <li class="order-row" th:each="order : ${orders}">
+                <div class="order-row-main">
+                    <a class="order-row-title" th:href="@{|/orders/${order.id}|}"
+                       th:text="${#temporals.format(order.createdAt, 'd. M. yyyy HH:mm')}">1. 12. 2026 12:00</a>
+                    <span class="order-row-meta">
+                        <span th:text="${order.totalUnits}">2</span> ks
+                    </span>
+                </div>
+                <span class="status-badge" th:text="${order.status.label}"
+                      th:classappend="${'status-' + #strings.toLowerCase(order.status.name())}">Nová</span>
+                <strong class="order-row-total">
+                    <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 'WHITESPACE', 2, 'COMMA')}">15,80</span> €
+                </strong>
+                <a class="btn btn-outline-secondary btn-sm" th:href="@{|/orders/${order.id}|}">Detail</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

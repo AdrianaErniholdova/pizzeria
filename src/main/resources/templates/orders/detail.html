@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Detail objednávky – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="orders-section">
+    <div class="orders-inner">
+
+        <div class="order-head">
+            <h1>Objednávka</h1>
+            <span class="status-badge" th:text="${order.status.label}"
+                  th:classappend="${'status-' + #strings.toLowerCase(order.status.name())}">Nová</span>
+        </div>
+
+        <div class="auth-alert auth-alert-ok" th:if="${orderSuccess}" th:text="${orderSuccess}"></div>
+        <div class="auth-alert auth-alert-error" th:if="${orderError}" th:text="${orderError}"></div>
+
+        <div class="order-detail-grid">
+            <div class="auth-card cart-card">
+                <h2>Položky</h2>
+                <ul class="summary-items">
+                    <li th:each="item : ${order.items}">
+                        <span>
+                            <span th:text="${item.quantity}">1</span> ×
+                            <span th:text="${item.pizzaName}">Margherita</span>
+                            (<span th:text="${item.sizeName}">Stredná</span>)
+                            <span class="order-unit-price">
+                                <span th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'WHITESPACE', 2, 'COMMA')}">7,90</span> € / ks
+                            </span>
+                        </span>
+                        <strong><span th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')}">7,90</span> €</strong>
+                    </li>
+                </ul>
+                <div class="cart-summary-row cart-summary-total">
+                    <span>Spolu</span>
+                    <strong><span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 'WHITESPACE', 2, 'COMMA')}">15,80</span> €</strong>
+                </div>
+            </div>
+
+            <div class="auth-card cart-card">
+                <h2>Doručenie</h2>
+                <dl class="order-info">
+                    <dt>Objednané</dt>
+                    <dd th:text="${#temporals.format(order.createdAt, 'd. M. yyyy HH:mm')}">1. 12. 2026 12:00</dd>
+                    <dt>Zákazník</dt>
+                    <dd th:text="${order.customerName}">Jana Nováková</dd>
+                    <dt>Kontakt</dt>
+                    <dd>
+                        <span th:text="${order.customerEmail}">jana@example.sk</span><br>
+                        <span th:text="${order.customerPhone}">+421900111001</span>
+                    </dd>
+                    <dt>Adresa</dt>
+                    <dd>
+                        <span th:text="${order.deliveryStreet + ' ' + order.deliveryHouseNumber}">Hlavná 12</span><br>
+                        <span th:text="${order.deliveryZipCode + ' ' + order.deliveryCity}">949 01 Nitra</span>
+                    </dd>
+                    <dt th:if="${order.deliveryNote != null}">Poznámka</dt>
+                    <dd th:if="${order.deliveryNote != null}" th:text="${order.deliveryNote}">Zvonček 3</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="order-actions">
+            <a class="btn btn-outline-secondary" th:href="@{/orders}">Späť na objednávky</a>
+            <form th:if="${order.cancellable}" th:action="@{|/orders/${order.id}/cancel|}" method="post">
+                <button type="submit" class="btn btn-outline-danger">Zrušiť objednávku</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

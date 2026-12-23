@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Dokončenie objednávky – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="cart-section">
+    <div class="cart-inner">
+
+        <form class="cart-main" th:action="@{/orders}" th:object="${checkoutForm}" method="post" novalidate>
+            <h1>Dokončenie objednávky</h1>
+
+            <div class="auth-card cart-card">
+                <h2>Doručovacia adresa</h2>
+
+                <div th:if="${#lists.isEmpty(addresses)}">
+                    <p>Nemáte uloženú žiadnu adresu. Pridajte si ju v profile.</p>
+                    <a class="btn btn-primary" th:href="@{/profile/addresses/new}">Pridať adresu</a>
+                </div>
+
+                <div class="choice-list" th:unless="${#lists.isEmpty(addresses)}">
+                    <label class="choice-option" th:each="address : ${addresses}">
+                        <input type="radio" name="addressId" th:value="${address.id}"
+                               th:checked="${checkoutForm.addressId != null and checkoutForm.addressId == address.id}">
+                        <span class="choice-card">
+                            <strong th:text="${address.street + ' ' + address.houseNumber}">Hlavná 12</strong>
+                            <span th:text="${address.zipCode + ' ' + address.city}">949 01 Nitra</span>
+                            <span class="address-badge" th:if="${address.defaultAddress}">Predvolená</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="invalid-feedback d-block" th:if="${#fields.hasErrors('addressId')}" th:errors="*{addressId}"></div>
+            </div>
+
+            <div class="auth-card cart-card checkout-note">
+                <h2>Poznámka pre kuriéra</h2>
+                <textarea class="form-control" id="note" th:field="*{note}" rows="3"
+                          th:classappend="${#fields.hasErrors('note')} ? 'is-invalid'"
+                          placeholder="Napríklad číslo zvončeka alebo poschodie"></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('note')}" th:errors="*{note}"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg checkout-submit"
+                    th:disabled="${#lists.isEmpty(addresses) or cart.hasUnavailableItems}">Odoslať objednávku</button>
+        </form>
+
+        <aside class="auth-card cart-summary">
+            <h2>Vaša objednávka</h2>
+            <ul class="summary-items">
+                <li th:each="item : ${cart.items}" th:if="${item.available}">
+                    <span>
+                        <span th:text="${item.quantity}">1</span> ×
+                        <span th:text="${item.pizzaName}">Margherita</span>
+                        (<span th:text="${item.sizeName}">Stredná</span>)
+                    </span>
+                    <strong><span th:text="${#numbers.formatDecimal(item.lineTotal, 1, 'WHITESPACE', 2, 'COMMA')}">7,90</span> €</strong>
+                </li>
+            </ul>
+            <div class="cart-summary-row cart-summary-total">
+                <span>Spolu</span>
+                <strong><span th:text="${#numbers.formatDecimal(cart.total, 1, 'WHITESPACE', 2, 'COMMA')}">15,80</span> €</strong>
+            </div>
+            <p class="cart-summary-note" th:if="${cart.hasUnavailableItems}">
+                Košík obsahuje nedostupné položky. Odstráňte ich v košíku.
+            </p>
+            <a class="cart-summary-link" th:href="@{/cart}">Späť do košíka</a>
+        </aside>
+
+    </div>
+</div>
+
+</body>
+</html>

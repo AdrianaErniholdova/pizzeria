@@ -78,7 +78,8 @@
             <p class="cart-summary-note" th:if="${cart.hasUnavailableItems}">
                 Nedostupné položky sa do ceny nezapočítavajú.
             </p>
-            <button type="button" class="btn btn-primary w-100" disabled>Dokončiť objednávku</button>
+            <a class="btn btn-primary w-100" th:unless="${cart.hasUnavailableItems}" th:href="@{/orders/checkout}">Dokončiť objednávku</a>
+            <button type="button" class="btn btn-primary w-100" th:if="${cart.hasUnavailableItems}" disabled>Dokončiť objednávku</button>
             <a class="cart-summary-link" th:href="@{/pizzas}">Pokračovať v nákupe</a>
         </aside>
 
