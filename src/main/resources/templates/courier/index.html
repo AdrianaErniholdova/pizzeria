@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Rozvoz – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner">
+        <h1>Rozvoz</h1>
+
+        <div class="auth-alert auth-alert-ok" th:if="${boardSuccess}" th:text="${boardSuccess}"></div>
+        <div class="auth-alert auth-alert-error" th:if="${boardError}" th:text="${boardError}"></div>
+        <div class="auth-alert auth-alert-ok" id="boardAlert" hidden>Pribudla objednávka na rozvoz.</div>
+
+        <div id="board" th:data-url="@{/courier/board}" data-interval="10000">
+            <th:block th:replace="~{courier/board :: board}"></th:block>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

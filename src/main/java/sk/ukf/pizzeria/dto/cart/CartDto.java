@@ -13,49 +13,68 @@ public class CartDto {
     private int totalUnits;
     private boolean hasUnavailableItems;
 
+    public CartDto(List<CartItemDto> items, BigDecimal total, int totalUnits, boolean hasUnavailableItems) {
+        this.items = items;
+        this.total = total;
+        this.totalUnits = totalUnits;
+        this.hasUnavailableItems = hasUnavailableItems;
+    }
+
     public static CartDto from(Cart cart) {
         List<CartItemDto> items = cart.getItems().stream()
                 .map(CartItemDto::from)
                 .sorted(Comparator.comparing(CartItemDto::getItemId))
                 .toList();
 
-        CartDto dto = new CartDto();
-        dto.items = items;
-        dto.total = items.stream()
+        BigDecimal total = items.stream()
                 .filter(CartItemDto::isAvailable)
                 .map(CartItemDto::getLineTotal)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        dto.totalUnits = items.stream()
+
+        int totalUnits = items.stream()
                 .filter(CartItemDto::isAvailable)
                 .mapToInt(CartItemDto::getQuantity)
                 .sum();
-        dto.hasUnavailableItems = items.stream().anyMatch(item -> !item.isAvailable());
-        return dto;
+
+        boolean hasUnavailableItems = items.stream().anyMatch(item -> !item.isAvailable());
+
+        return new CartDto(items, total, totalUnits, hasUnavailableItems);
     }
 
     public static CartDto empty() {
-        CartDto dto = new CartDto();
-        dto.items = List.of();
-        dto.total = BigDecimal.ZERO;
-        dto.totalUnits = 0;
-        dto.hasUnavailableItems = false;
-        return dto;
+        return new CartDto(List.of(), BigDecimal.ZERO, 0, false);
     }
 
     public List<CartItemDto> getItems() {
         return items;
     }
 
+    public void setItems(List<CartItemDto> items) {
+        this.items = items;
+    }
+
     public BigDecimal getTotal() {
         return total;
+    }
+
+    public void setTotal(BigDecimal total) {
+        this.total = total;
     }
 
     public int getTotalUnits() {
         return totalUnits;
     }
 
+    public void setTotalUnits(int totalUnits) {
+        this.totalUnits = totalUnits;
+    }
+
     public boolean isHasUnavailableItems() {
         return hasUnavailableItems;
+    }
+
+    public void setHasUnavailableItems(boolean hasUnavailableItems) {
+        this.hasUnavailableItems = hasUnavailableItems;
     }
 
     public boolean isEmpty() {

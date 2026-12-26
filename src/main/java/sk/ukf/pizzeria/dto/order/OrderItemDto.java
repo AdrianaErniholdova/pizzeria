@@ -12,14 +12,21 @@ public class OrderItemDto {
     private int quantity;
     private BigDecimal lineTotal;
 
+    public OrderItemDto(String pizzaName, String sizeName, BigDecimal unitPrice, int quantity, BigDecimal lineTotal) {
+        this.pizzaName = pizzaName;
+        this.sizeName = sizeName;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
+        this.lineTotal = lineTotal;
+    }
+
     public static OrderItemDto from(OrderItem item) {
-        OrderItemDto dto = new OrderItemDto();
-        dto.pizzaName = item.getPizzaName();
-        dto.sizeName = item.getSizeName();
-        dto.unitPrice = item.getUnitPrice();
-        dto.quantity = item.getQuantity();
-        dto.lineTotal = item.getLineTotal();
-        return dto;
+        return new OrderItemDto(
+                item.getPizzaName(),
+                item.getSizeName(),
+                item.getUnitPrice(),
+                item.getQuantity(),
+                item.getLineTotal());
     }
 
     public String getPizzaName() {

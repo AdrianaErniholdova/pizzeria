@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Kuchyňa – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner">
+        <h1>Kuchyňa</h1>
+
+        <div class="auth-alert auth-alert-ok" th:if="${boardSuccess}" th:text="${boardSuccess}"></div>
+        <div class="auth-alert auth-alert-error" th:if="${boardError}" th:text="${boardError}"></div>
+        <div class="auth-alert auth-alert-ok" id="boardAlert" hidden>Prišla nová objednávka.</div>
+
+        <div id="board" th:data-url="@{/cook/board}" data-interval="10000">
+            <th:block th:replace="~{cook/board :: board}"></th:block>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

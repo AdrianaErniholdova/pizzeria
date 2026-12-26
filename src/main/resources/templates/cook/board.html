@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sk" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="board" class="board-columns board-columns-3">
+
+    <section class="board-column">
+        <h2>Nové <span class="board-count" th:text="${#lists.size(board.newOrders)}">0</span></h2>
+        <p class="board-empty" th:if="${#lists.isEmpty(board.newOrders)}">Žiadne nové objednávky.</p>
+        <article class="ticket" data-new-order th:each="order : ${board.newOrders}">
+            <div class="ticket-head">
+                <div>
+                    <strong>#<span th:text="${order.id}">7</span></strong>
+                    <span class="ticket-time" th:text="${#temporals.format(order.createdAt, 'd. M. HH:mm')}">23. 12. 16:30</span>
+                </div>
+                <span class="status-badge status-new">Nová</span>
+            </div>
+            <ul class="ticket-items">
+                <li th:each="item : ${order.items}">
+                    <span th:text="${item.quantity}">1</span> ×
+                    <span th:text="${item.pizzaName}">Margherita</span>
+                    (<span th:text="${item.sizeName}">Stredná</span>)
+                </li>
+            </ul>
+            <p class="ticket-note" th:if="${order.deliveryNote != null}" th:text="${order.deliveryNote}"></p>
+            <form th:action="@{|/cook/orders/${order.id}/take|}" method="post">
+                <button type="submit" class="btn btn-primary w-100">Prevziať</button>
+            </form>
+        </article>
+    </section>
+
+    <section class="board-column">
+        <h2>V príprave <span class="board-count" th:text="${#lists.size(board.inPreparation)}">0</span></h2>
+        <p class="board-empty" th:if="${#lists.isEmpty(board.inPreparation)}">Nič nepripravujete.</p>
+        <article class="ticket" th:each="order : ${board.inPreparation}">
+            <div class="ticket-head">
+                <div>
+                    <strong>#<span th:text="${order.id}">7</span></strong>
+                    <span class="ticket-time" th:text="${#temporals.format(order.createdAt, 'd. M. HH:mm')}">23. 12. 16:30</span>
+                </div>
+                <span class="status-badge status-in_preparation">V príprave</span>
+            </div>
+            <ul class="ticket-items">
+                <li th:each="item : ${order.items}">
+                    <span th:text="${item.quantity}">1</span> ×
+                    <span th:text="${item.pizzaName}">Margherita</span>
+                    (<span th:text="${item.sizeName}">Stredná</span>)
+                </li>
+            </ul>
+            <p class="ticket-note" th:if="${order.deliveryNote != null}" th:text="${order.deliveryNote}"></p>
+            <form th:action="@{|/cook/orders/${order.id}/ready|}" method="post">
+                <button type="submit" class="btn btn-primary w-100">Pripravená</button>
+            </form>
+        </article>
+    </section>
+
+    <section class="board-column">
+        <h2>Čaká na kuriéra <span class="board-count" th:text="${#lists.size(board.ready)}">0</span></h2>
+        <p class="board-empty" th:if="${#lists.isEmpty(board.ready)}">Žiadne pripravené objednávky.</p>
+        <article class="ticket" th:each="order : ${board.ready}">
+            <div class="ticket-head">
+                <div>
+                    <strong>#<span th:text="${order.id}">7</span></strong>
+                    <span class="ticket-time" th:text="${#temporals.format(order.createdAt, 'd. M. HH:mm')}">23. 12. 16:30</span>
+                </div>
+                <span class="status-badge status-ready">Pripravená</span>
+            </div>
+            <ul class="ticket-items">
+                <li th:each="item : ${order.items}">
+                    <span th:text="${item.quantity}">1</span> ×
+                    <span th:text="${item.pizzaName}">Margherita</span>
+                    (<span th:text="${item.sizeName}">Stredná</span>)
+                </li>
+            </ul>
+        </article>
+    </section>
+
+</div>
+
+</body>
+</html>

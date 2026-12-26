@@ -25,30 +25,46 @@ public class OrderDto {
     private int totalUnits;
     private List<OrderItemDto> items;
 
+    public OrderDto(Long id, OrderStatus status, LocalDateTime createdAt, BigDecimal totalPrice, String customerName, String customerEmail, String customerPhone, String deliveryStreet, String deliveryHouseNumber, String deliveryCity, String deliveryZipCode, String deliveryNote, int totalUnits, List<OrderItemDto> items) {
+        this.id = id;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.totalPrice = totalPrice;
+        this.customerName = customerName;
+        this.customerEmail = customerEmail;
+        this.customerPhone = customerPhone;
+        this.deliveryStreet = deliveryStreet;
+        this.deliveryHouseNumber = deliveryHouseNumber;
+        this.deliveryCity = deliveryCity;
+        this.deliveryZipCode = deliveryZipCode;
+        this.deliveryNote = deliveryNote;
+        this.totalUnits = totalUnits;
+        this.items = items;
+    }
+
     public static OrderDto from(CustomerOrder order) {
-        OrderDto dto = new OrderDto();
-        dto.id = order.getId();
-        dto.status = order.getStatus();
-        dto.createdAt = order.getCreatedAt();
-        dto.totalPrice = order.getTotalPrice();
-        dto.customerName = order.getCustomerName();
-        dto.customerEmail = order.getCustomerEmail();
-        dto.customerPhone = order.getCustomerPhone();
-        dto.deliveryStreet = order.getDeliveryStreet();
-        dto.deliveryHouseNumber = order.getDeliveryHouseNumber();
-        dto.deliveryCity = order.getDeliveryCity();
-        dto.deliveryZipCode = order.getDeliveryZipCode();
-        dto.deliveryNote = order.getDeliveryNote();
-        dto.totalUnits = order.getItems().stream().mapToInt(OrderItem::getQuantity).sum();
-        dto.items = order.getItems().stream()
+        int totalUnits = order.getItems().stream().mapToInt(OrderItem::getQuantity).sum();
+
+        List<OrderItemDto> items = order.getItems().stream()
                 .sorted(Comparator.comparing(OrderItem::getId))
                 .map(OrderItemDto::from)
                 .toList();
-        return dto;
-    }
 
-    public boolean isCancellable() {
-        return status == OrderStatus.NEW;
+        return new OrderDto(
+                order.getId(),
+                order.getStatus(),
+                order.getCreatedAt(),
+                order.getTotalPrice(),
+                order.getCustomerName(),
+                order.getCustomerEmail(),
+                order.getCustomerPhone(),
+                order.getDeliveryStreet(),
+                order.getDeliveryHouseNumber(),
+                order.getDeliveryCity(),
+                order.getDeliveryZipCode(),
+                order.getDeliveryNote(),
+                totalUnits,
+                items);
     }
 
     public Long getId() {
@@ -161,5 +177,9 @@ public class OrderDto {
 
     public void setItems(List<OrderItemDto> items) {
         this.items = items;
+    }
+
+    public boolean isCancellable() {
+        return status == OrderStatus.NEW;
     }
 }

@@ -52,3 +52,40 @@ document.addEventListener('change', function (e) {
         input.form.submit();
     }
 });
+
+(function () {
+    var board = document.getElementById('board');
+    if (!board || !board.dataset.url) return;
+
+    var alertBox = document.getElementById('boardAlert');
+    var interval = parseInt(board.dataset.interval || '10000', 10);
+    var known = board.querySelectorAll('[data-new-order]').length;
+
+    function refresh() {
+        fetch(board.dataset.url, {credentials: 'same-origin'})
+            .then(function (response) {
+                if (response.redirected || !response.ok) {
+                    location.reload();
+                    return null;
+                }
+                return response.text();
+            })
+            .then(function (html) {
+                if (html === null) return;
+
+                board.innerHTML = html;
+
+                var current = board.querySelectorAll('[data-new-order]').length;
+                if (current > known && alertBox) {
+                    alertBox.hidden = false;
+                    setTimeout(function () {
+                        alertBox.hidden = true;
+                    }, 8000);
+                }
+                known = current;
+            })
+            .catch(function () {});
+    }
+
+    setInterval(refresh, interval);
+})();
