@@ -1455,3 +1455,135 @@ a {
     color: var(--muted);
     margin-left: 8px;
 }
+.manage-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+.manage-head h1 {
+    margin: 0;
+}
+.manage-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.manage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+.manage-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--cream);
+    border-radius: var(--r-card);
+    padding: 14px 18px;
+}
+.manage-row-retired {
+    opacity: 0.65;
+}
+.manage-title {
+    font-family: var(--font-head);
+    font-size: 20px;
+    color: var(--ink);
+}
+.manage-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 4px;
+}
+.manage-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.manage-actions form {
+    margin: 0;
+}
+.manage-subtitle {
+    font-family: var(--font-head);
+    font-size: 22px;
+    margin: 8px 0 14px;
+}
+.manage-empty {
+    color: var(--muted);
+}
+.manage-inline-form {
+    background: var(--cream);
+    border-radius: var(--r-card);
+    padding: 18px;
+    margin-bottom: 28px;
+}
+.manage-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.manage-inline-form .form-label,
+.manage-form-card .form-label {
+    font-weight: 800;
+    display: block;
+    margin-bottom: 6px;
+}
+.manage-inline-form .invalid-feedback,
+.field-error {
+    color: var(--red);
+    font-weight: 800;
+    font-size: 15px;
+    margin-top: 6px;
+}
+.manage-inline-form .form-actions {
+    justify-content: flex-end;
+}
+.manage-inner {
+    max-width: 860px;
+}
+.manage-actions .btn,
+.manage-links .btn,
+.manage-inline-form .form-actions .btn {
+    min-height: 40px;
+    padding: 0 18px;
+    font-size: 15px;
+    border: 2px solid transparent;
+}
+.manage-actions .btn-outline-secondary,
+.manage-links .btn-outline-secondary,
+.manage-inline-form .btn-outline-secondary {
+    background: transparent;
+    border-color: var(--muted);
+    color: var(--ink);
+}
+.manage-actions .btn-outline-secondary:hover,
+.manage-links .btn-outline-secondary:hover,
+.manage-inline-form .btn-outline-secondary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.manage-actions .btn-outline-danger {
+    background: transparent;
+    border-color: var(--red);
+    color: var(--red);
+}
+.manage-actions .btn-outline-danger:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+.manage-inline-form .form-control {
+    background: #fff;
+    border: 2px solid transparent;
+}

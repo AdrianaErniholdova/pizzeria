@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Štítky – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner manage-inner">
+        <div class="manage-head">
+            <h1>Štítky</h1>
+            <div class="manage-links">
+                <a class="btn btn-outline-secondary" th:href="@{/cook/pizzas}">Späť na ponuku</a>
+            </div>
+        </div>
+
+        <div class="auth-alert auth-alert-ok" th:if="${adminSuccess}" th:text="${adminSuccess}"></div>
+        <div class="auth-alert auth-alert-error" th:if="${adminError}" th:text="${adminError}"></div>
+
+        <form class="manage-inline-form" th:object="${tagForm}" novalidate
+              th:action="${tagForm.id == null}
+                  ? @{/cook/tags}
+                  : @{|/cook/tags/${tagForm.id}|}"
+              method="post">
+            <h2 class="manage-subtitle" th:text="${tagForm.id == null} ? 'Nový štítok' : 'Úprava štítka'"></h2>
+
+            <div class="manage-form-grid">
+                <div>
+                    <label for="name" class="form-label">Názov</label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-outline-secondary" th:if="${tagForm.id != null}" th:href="@{/cook/tags}">Zrušiť</a>
+                <button type="submit" class="btn btn-primary"
+                        th:text="${tagForm.id == null} ? 'Pridať' : 'Uložiť zmeny'"></button>
+            </div>
+        </form>
+
+        <div class="manage-list">
+            <div class="manage-row" th:each="tag : ${tags}">
+                <div class="manage-main">
+                    <div class="manage-title" th:text="${tag.name}">Vegánska</div>
+                </div>
+                <div class="manage-actions">
+                    <a class="btn btn-outline-secondary" th:href="@{|/cook/tags/${tag.id}/edit|}">Upraviť</a>
+                    <form th:action="@{|/cook/tags/${tag.id}/delete|}" method="post">
+                        <button type="submit" class="btn btn-outline-danger">Vyradiť</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(retiredTags)}">
+            <h2 class="manage-subtitle">Vyradené štítky</h2>
+            <div class="manage-list">
+                <div class="manage-row manage-row-retired" th:each="tag : ${retiredTags}">
+                    <div class="manage-main">
+                        <div class="manage-title" th:text="${tag.name}"></div>
+                    </div>
+                    <div class="manage-actions">
+                        <form th:action="@{|/cook/tags/${tag.id}/restore|}" method="post">
+                            <button type="submit" class="btn btn-outline-secondary">Obnoviť</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
