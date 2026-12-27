@@ -1587,3 +1587,11 @@ a {
     background: #fff;
     border: 2px solid transparent;
 }
+.manage-tag {
+    background: var(--sand);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+}

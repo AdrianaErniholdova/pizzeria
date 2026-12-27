@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Ingrediencie – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner manage-inner">
+        <div class="manage-head">
+            <h1>Ingrediencie</h1>
+            <div class="manage-links">
+                <a class="btn btn-outline-secondary" th:href="@{/cook/pizzas}">Späť na ponuku</a>
+            </div>
+        </div>
+
+        <div class="auth-alert auth-alert-ok" th:if="${adminSuccess}" th:text="${adminSuccess}"></div>
+        <div class="auth-alert auth-alert-error" th:if="${adminError}" th:text="${adminError}"></div>
+
+        <form class="manage-inline-form" th:object="${ingredientForm}" novalidate
+              th:action="${ingredientForm.id == null}
+                  ? @{/cook/ingredients}
+                  : @{|/cook/ingredients/${ingredientForm.id}|}"
+              method="post">
+            <h2 class="manage-subtitle" th:text="${ingredientForm.id == null} ? 'Nová ingrediencia' : 'Úprava ingrediencie'"></h2>
+
+            <div class="manage-form-grid">
+                <div>
+                    <label for="name" class="form-label">Názov</label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+                <div>
+                    <label for="dietaryType" class="form-label">Typ</label>
+                    <select class="form-control" id="dietaryType" th:field="*{dietaryType}"
+                            th:classappend="${#fields.hasErrors('dietaryType')} ? 'is-invalid'">
+                        <option value="">Vyberte…</option>
+                        <option th:each="type : ${dietaryTypes}" th:value="${type}" th:text="${type.label}"></option>
+                    </select>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('dietaryType')}" th:errors="*{dietaryType}"></div>
+                </div>
+                <div>
+                    <label for="baseType" class="form-label">Základ</label>
+                    <select class="form-control" id="baseType" th:field="*{baseType}">
+                        <option value="">Nie je základ</option>
+                        <option th:each="type : ${baseTypes}" th:value="${type}" th:text="${type.label}"></option>
+                    </select>
+                </div>
+                <div>
+                    <label for="description" class="form-label">Popis</label>
+                    <input type="text" class="form-control" id="description" th:field="*{description}"
+                           th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-outline-secondary" th:if="${ingredientForm.id != null}" th:href="@{/cook/ingredients}">Zrušiť</a>
+                <button type="submit" class="btn btn-primary"
+                        th:text="${ingredientForm.id == null} ? 'Pridať' : 'Uložiť zmeny'"></button>
+            </div>
+        </form>
+
+        <div class="manage-list">
+            <div class="manage-row" th:each="ingredient : ${ingredients}">
+                <div class="manage-main">
+                    <div class="manage-title" th:text="${ingredient.name}">Mozzarella</div>
+                    <div class="manage-meta">
+                        <span th:text="${ingredient.dietaryLabel}"></span>
+                        <span class="manage-tag" th:if="${ingredient.baseLabel != null}" th:text="${ingredient.baseLabel}"></span>
+                    </div>
+                    <div class="manage-meta" th:if="${ingredient.description != null}" th:text="${ingredient.description}"></div>
+                </div>
+                <div class="manage-actions">
+                    <a class="btn btn-outline-secondary" th:href="@{|/cook/ingredients/${ingredient.id}/edit|}">Upraviť</a>
+                    <form th:action="@{|/cook/ingredients/${ingredient.id}/delete|}" method="post">
+                        <button type="submit" class="btn btn-outline-danger">Vyradiť</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(retiredIngredients)}">
+            <h2 class="manage-subtitle">Vyradené ingrediencie</h2>
+            <div class="manage-list">
+                <div class="manage-row manage-row-retired" th:each="ingredient : ${retiredIngredients}">
+                    <div class="manage-main">
+                        <div class="manage-title" th:text="${ingredient.name}"></div>
+                    </div>
+                    <div class="manage-actions">
+                        <form th:action="@{|/cook/ingredients/${ingredient.id}/restore|}" method="post">
+                            <button type="submit" class="btn btn-outline-secondary">Obnoviť</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

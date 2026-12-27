@@ -25,7 +25,25 @@ public interface PizzaRepository extends JpaRepository<Pizza, Long> {
     @EntityGraph(attributePaths = {"ingredients", "tags", "variants", "variants.pizzaSize"})
     Optional<Pizza> findBySlugAndDeletedAtIsNull(String slug);
 
+    @EntityGraph(attributePaths = {"ingredients", "tags", "variants", "variants.pizzaSize"})
+    @Query("SELECT p FROM Pizza p WHERE p.id = :id")
+    Optional<Pizza> findDetailById(@Param("id") Long id);
+
+    @EntityGraph(attributePaths = {"tags", "variants", "variants.pizzaSize"})
+    List<Pizza> findByDeletedAtIsNullOrderByNameAsc();
+
+    @EntityGraph(attributePaths = {"tags", "variants", "variants.pizzaSize"})
     List<Pizza> findByDeletedAtIsNotNullOrderByNameAsc();
 
     boolean existsBySlug(String slug);
+
+    boolean existsByNameIgnoreCaseAndDeletedAtIsNull(String name);
+
+    boolean existsByNameIgnoreCaseAndDeletedAtIsNullAndIdNot(String name, Long id);
+
+    @Query("""
+            SELECT COUNT(p) > 0 FROM Pizza p JOIN p.ingredients i
+            WHERE i.id = :ingredientId AND p.deletedAt IS NULL
+            """)
+    boolean existsActiveByIngredientId(@Param("ingredientId") Long ingredientId);
 }
