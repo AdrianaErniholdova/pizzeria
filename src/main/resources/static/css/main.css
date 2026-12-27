@@ -1595,3 +1595,38 @@ a {
     font-weight: 800;
     color: var(--ink);
 }
+.manage-form-card {
+    max-width: 680px;
+}
+.variant-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.variant-row .choice-check {
+    flex: 1;
+}
+.variant-price {
+    width: 110px;
+}
+.variant-unit {
+    font-weight: 800;
+}
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+}
+.choice-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.choice-check input {
+    accent-color: var(--red);
+    width: 18px;
+    height: 18px;
+}

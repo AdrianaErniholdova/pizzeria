@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Pizza – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="auth-section">
+    <div class="auth-card manage-form-card">
+        <h1 th:text="${pizzaForm.id == null} ? 'Nová pizza' : 'Úprava pizze'"></h1>
+
+        <form th:action="${pizzaForm.id == null}
+                  ? @{/cook/pizzas}
+                  : @{|/cook/pizzas/${pizzaForm.id}|}"
+              th:object="${pizzaForm}" method="post" novalidate>
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Názov</label>
+                <input type="text" class="form-control" id="name" th:field="*{name}"
+                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Popis</label>
+                <textarea class="form-control" id="description" rows="3" th:field="*{description}"
+                          th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'"></textarea>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+            </div>
+
+            <div class="mb-3">
+                <label for="imageUrl" class="form-label">Adresa obrázka</label>
+                <input type="text" class="form-control" id="imageUrl" th:field="*{imageUrl}"
+                       th:classappend="${#fields.hasErrors('imageUrl')} ? 'is-invalid'"
+                       placeholder="/images/pizzas/margherita.jpg">
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('imageUrl')}" th:errors="*{imageUrl}"></div>
+            </div>
+
+            <div class="mb-3">
+                <span class="form-label">Veľkosti a ceny</span>
+                <th:block th:each="size, stat : ${sizes}">
+                    <div class="variant-row">
+                        <input type="hidden" th:name="|variants[${stat.index}].sizeId|" th:value="${size.id}">
+                        <label class="choice-check">
+                            <input type="checkbox" th:name="|variants[${stat.index}].enabled|" value="true"
+                                   th:checked="${pizzaForm.variants[stat.index].enabled}">
+                            <span th:text="|${size.name} (${size.diameterCm} cm)|"></span>
+                        </label>
+                        <input type="text" class="form-control variant-price" inputmode="decimal"
+                               th:name="|variants[${stat.index}].price|"
+                               th:value="${pizzaForm.variants[stat.index].price}"
+                               th:classappend="${#fields.hasErrors('variants[__${stat.index}__].price')} ? 'is-invalid'"
+                               placeholder="8.90">
+                        <span class="variant-unit">€</span>
+                    </div>
+                    <div class="field-error" th:if="${#fields.hasErrors('variants[__${stat.index}__].price')}"
+                         th:errors="*{variants[__${stat.index}__].price}"></div>
+                </th:block>
+                <div class="field-error" th:if="${#fields.hasErrors('variants')}" th:errors="*{variants}"></div>
+            </div>
+
+            <div class="mb-3">
+                <span class="form-label">Ingrediencie</span>
+                <div class="check-grid">
+                    <label class="choice-check" th:each="ingredient : ${ingredients}">
+                        <input type="checkbox" name="ingredientIds" th:value="${ingredient.id}"
+                               th:checked="${pizzaForm.ingredientIds.contains(ingredient.id)}">
+                        <span th:text="${ingredient.baseLabel != null} ? |${ingredient.name} (${ingredient.baseLabel})| : ${ingredient.name}"></span>
+                    </label>
+                </div>
+                <div class="field-error" th:if="${#fields.hasErrors('ingredientIds')}" th:errors="*{ingredientIds}"></div>
+            </div>
+
+            <div class="mb-4">
+                <span class="form-label">Štítky</span>
+                <div class="check-grid">
+                    <label class="choice-check" th:each="tag : ${tags}">
+                        <input type="checkbox" name="tagIds" th:value="${tag.id}"
+                               th:checked="${pizzaForm.tagIds.contains(tag.id)}">
+                        <span th:text="${tag.name}"></span>
+                    </label>
+                </div>
+                <div class="field-error" th:if="${#fields.hasErrors('tagIds')}" th:errors="*{tagIds}"></div>
+            </div>
+
+            <div class="form-actions">
+                <a class="btn btn-outline-secondary" th:href="@{/cook/pizzas}">Späť</a>
+                <button type="submit" class="btn btn-primary"
+                        th:text="${pizzaForm.id == null} ? 'Pridať pizzu' : 'Uložiť zmeny'"></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

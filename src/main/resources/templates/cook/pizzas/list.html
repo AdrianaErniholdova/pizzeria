@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Správa ponuky – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner manage-inner">
+        <div class="manage-head">
+            <h1>Správa ponuky</h1>
+            <div class="manage-links">
+                <a class="btn btn-outline-secondary" th:href="@{/cook/ingredients}">Ingrediencie</a>
+                <a class="btn btn-outline-secondary" th:href="@{/cook/tags}">Štítky</a>
+                <a class="btn btn-primary" th:href="@{/cook/pizzas/new}">Nová pizza</a>
+            </div>
+        </div>
+
+        <div class="auth-alert auth-alert-ok" th:if="${adminSuccess}" th:text="${adminSuccess}"></div>
+        <div class="auth-alert auth-alert-error" th:if="${adminError}" th:text="${adminError}"></div>
+
+        <div class="manage-list">
+            <div class="manage-row" th:each="pizza : ${pizzas}">
+                <div class="manage-main">
+                    <div class="manage-title" th:text="${pizza.name}">Margherita</div>
+                    <div class="manage-meta">
+                        <span th:if="${pizza.minPrice != null}"
+                              th:text="|od ${#numbers.formatDecimal(pizza.minPrice, 1, 'WHITESPACE', 2, 'COMMA')} €|"></span>
+                        <span th:text="|${pizza.sizesCount} veľkosti|"></span>
+                        <span class="manage-tag" th:each="tagName : ${pizza.tagNames}" th:text="${tagName}"></span>
+                    </div>
+                </div>
+                <div class="manage-actions">
+                    <a class="btn btn-outline-secondary" th:href="@{|/cook/pizzas/${pizza.id}/edit|}">Upraviť</a>
+                    <form th:action="@{|/cook/pizzas/${pizza.id}/delete|}" method="post">
+                        <button type="submit" class="btn btn-outline-danger">Vyradiť</button>
+                    </form>
+                </div>
+            </div>
+            <p class="manage-empty" th:if="${#lists.isEmpty(pizzas)}">V ponuke zatiaľ nie je žiadna pizza.</p>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(retiredPizzas)}">
+            <h2 class="manage-subtitle">Vyradené pizze</h2>
+            <div class="manage-list">
+                <div class="manage-row manage-row-retired" th:each="pizza : ${retiredPizzas}">
+                    <div class="manage-main">
+                        <div class="manage-title" th:text="${pizza.name}">Pizza</div>
+                    </div>
+                    <div class="manage-actions">
+                        <form th:action="@{|/cook/pizzas/${pizza.id}/restore|}" method="post">
+                            <button type="submit" class="btn btn-outline-secondary">Obnoviť</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
