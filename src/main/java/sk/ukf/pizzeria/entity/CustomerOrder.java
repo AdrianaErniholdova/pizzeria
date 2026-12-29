@@ -48,7 +48,7 @@ public class CustomerOrder {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
-    @Column(name = "customer_name", nullable = false, length = 255)
+    @Column(name = "customer_name", nullable = false, length = 257)
     private String customerName;
 
     @Column(name = "customer_email", nullable = false, length = 255)
