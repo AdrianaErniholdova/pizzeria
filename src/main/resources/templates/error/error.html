@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Chyba – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="auth-section">
+    <div class="auth-card error-card">
+        <div class="error-code" th:text="${status}">404</div>
+        <h1 th:text="${title}">Stránka sa nenašla</h1>
+        <p class="error-message" th:text="${message}">Stránka neexistuje.</p>
+
+        <div class="error-actions">
+            <a class="btn btn-primary" th:href="@{/pizzas}">Späť na ponuku</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

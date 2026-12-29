@@ -43,7 +43,7 @@ public class SecurityConfig {
                         .requestMatchers("/courier/**").hasRole("COURIER")
                         .requestMatchers("/cart/**", "/orders/**", "/profile/**").hasRole("CUSTOMER")
 
-                        .anyRequest().authenticated()
+                        .anyRequest().permitAll()
                 )
                 .formLogin(form -> form
                         .loginPage("/auth/login")
@@ -56,6 +56,9 @@ public class SecurityConfig {
                             response.sendRedirect("/auth/login");
                         })
                         .permitAll()
+                )
+                .exceptionHandling(exception -> exception
+                        .accessDeniedPage("/error/forbidden")
                 )
                 .logout(logout -> logout
                         .logoutUrl("/auth/logout")

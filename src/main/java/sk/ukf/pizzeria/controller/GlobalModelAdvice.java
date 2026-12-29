@@ -20,7 +20,11 @@ public class GlobalModelAdvice {
         if (principal == null || !isCustomer(principal)) {
             return null;
         }
-        return cartService.countUnits(principal.getId());
+        try {
+            return cartService.countUnits(principal.getId());
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     private boolean isCustomer(UserPrincipal principal) {
