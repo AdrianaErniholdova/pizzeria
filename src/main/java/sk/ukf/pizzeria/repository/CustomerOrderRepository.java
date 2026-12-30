@@ -39,6 +39,9 @@ public interface CustomerOrderRepository extends JpaRepository<CustomerOrder, Lo
     List<CustomerOrder> findByStatusOrderByCreatedAtAsc(OrderStatus status);
 
     @EntityGraph(attributePaths = "items")
+    List<CustomerOrder> findByStatusAndCustomerIdNotOrderByCreatedAtAsc(OrderStatus status, Long customerId);
+
+    @EntityGraph(attributePaths = "items")
     List<CustomerOrder> findByStatusAndCookIdOrderByCreatedAtAsc(OrderStatus status, Long cookId);
 
     @EntityGraph(attributePaths = "items")

@@ -16,7 +16,6 @@ import sk.ukf.pizzeria.repository.UserRepository;
 import java.time.LocalDateTime;
 import java.util.List;
 
-
 @Service
 @Transactional(readOnly = true)
 public class OrderProcessingService {
@@ -32,7 +31,7 @@ public class OrderProcessingService {
     @PreAuthorize("hasRole('COOK') and @userPermission.checkSelf(#cookId, authentication)")
     public CookBoardDto getCookBoard(Long cookId) {
         return new CookBoardDto(
-                toDtos(orderRepository.findByStatusOrderByCreatedAtAsc(OrderStatus.NEW)),
+                toDtos(orderRepository.findByStatusAndCustomerIdNotOrderByCreatedAtAsc(OrderStatus.NEW, cookId)),
                 toDtos(orderRepository.findByStatusAndCookIdOrderByCreatedAtAsc(OrderStatus.IN_PREPARATION, cookId)),
                 toDtos(orderRepository.findByStatusAndCookIdOrderByCreatedAtAsc(OrderStatus.READY, cookId))
         );
@@ -42,6 +41,7 @@ public class OrderProcessingService {
     @PreAuthorize("hasRole('COOK') and @userPermission.checkSelf(#cookId, authentication)")
     public void takeOrder(Long cookId, Long orderId) {
         ensureOrderExists(orderId);
+        ensureNotOwnOrder(cookId, orderId);
 
         int changed = orderRepository.assignCook(orderId, userRepository.getReferenceById(cookId),
                 OrderStatus.NEW, OrderStatus.IN_PREPARATION, LocalDateTime.now());
@@ -67,7 +67,7 @@ public class OrderProcessingService {
     @PreAuthorize("hasRole('COURIER') and @userPermission.checkSelf(#courierId, authentication)")
     public CourierBoardDto getCourierBoard(Long courierId) {
         return new CourierBoardDto(
-                toDtos(orderRepository.findByStatusOrderByCreatedAtAsc(OrderStatus.READY)),
+                toDtos(orderRepository.findByStatusAndCustomerIdNotOrderByCreatedAtAsc(OrderStatus.READY, courierId)),
                 toDtos(orderRepository.findByStatusAndCourierIdOrderByCreatedAtAsc(OrderStatus.OUT_FOR_DELIVERY, courierId))
         );
     }
@@ -76,6 +76,7 @@ public class OrderProcessingService {
     @PreAuthorize("hasRole('COURIER') and @userPermission.checkSelf(#courierId, authentication)")
     public void takeDelivery(Long courierId, Long orderId) {
         ensureOrderExists(orderId);
+        ensureNotOwnOrder(courierId, orderId);
 
         int changed = orderRepository.assignCourier(orderId, userRepository.getReferenceById(courierId),
                 OrderStatus.READY, OrderStatus.OUT_FOR_DELIVERY, LocalDateTime.now());
@@ -101,6 +102,12 @@ public class OrderProcessingService {
     private void ensureOrderExists(Long orderId) {
         if (!orderRepository.existsById(orderId)) {
             throw new ResourceNotFoundException("Objednávka neexistuje.");
+        }
+    }
+
+    private void ensureNotOwnOrder(Long workerId, Long orderId) {
+        if (orderRepository.existsByIdAndCustomerId(orderId, workerId)) {
+            throw new BusinessRuleException("Vlastnú objednávku nemôžete spracovať.");
         }
     }
 
