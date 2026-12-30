@@ -1,5 +1,6 @@
 package sk.ukf.pizzeria.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -25,6 +26,13 @@ public class GlobalModelAdvice {
         } catch (RuntimeException e) {
             return null;
         }
+    }
+
+    @ModelAttribute("workMode")
+    public boolean workMode(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.equals("/cook") || path.startsWith("/cook/")
+                || path.equals("/courier") || path.startsWith("/courier/");
     }
 
     private boolean isCustomer(UserPrincipal principal) {
