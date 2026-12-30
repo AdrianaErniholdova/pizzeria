@@ -47,7 +47,7 @@ public class CookTagController {
         if (!bindingResult.hasErrors()) {
             try {
                 tagService.create(form);
-                redirectAttributes.addFlashAttribute("adminSuccess", "Štítok bol pridaný.");
+                redirectAttributes.addFlashAttribute("adminSuccess", "Tag bol pridaný.");
                 return "redirect:/cook/tags";
             } catch (FormFieldException e) {
                 bindingResult.rejectValue(e.getField(), "tag.invalid", e.getMessage());
@@ -69,7 +69,7 @@ public class CookTagController {
         if (!bindingResult.hasErrors()) {
             try {
                 tagService.update(tagId, form);
-                redirectAttributes.addFlashAttribute("adminSuccess", "Štítok bol upravený.");
+                redirectAttributes.addFlashAttribute("adminSuccess", "Tag bol upravený.");
                 return "redirect:/cook/tags";
             } catch (FormFieldException e) {
                 bindingResult.rejectValue(e.getField(), "tag.invalid", e.getMessage());
@@ -84,7 +84,7 @@ public class CookTagController {
     public String deleteTag(@PathVariable Long tagId, RedirectAttributes redirectAttributes) {
         tagService.delete(tagId);
 
-        redirectAttributes.addFlashAttribute("adminSuccess", "Štítok bol vyradený.");
+        redirectAttributes.addFlashAttribute("adminSuccess", "Tag bol vyradený.");
         return "redirect:/cook/tags";
     }
 
@@ -92,7 +92,7 @@ public class CookTagController {
     public String restoreTag(@PathVariable Long tagId, RedirectAttributes redirectAttributes) {
         tagService.restore(tagId);
 
-        redirectAttributes.addFlashAttribute("adminSuccess", "Štítok bol znova zaradený.");
+        redirectAttributes.addFlashAttribute("adminSuccess", "Tag bol znova zaradený.");
         return "redirect:/cook/tags";
     }
 

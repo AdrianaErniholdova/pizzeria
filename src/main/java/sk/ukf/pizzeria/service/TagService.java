@@ -52,7 +52,7 @@ public class TagService {
     @PreAuthorize("hasRole('COOK')")
     public void create(TagForm form) {
         if (tagRepository.existsByNameIgnoreCase(form.getName().trim())) {
-            throw new FormFieldException("name", "Štítok s týmto názvom už existuje (aj vyradený).");
+            throw new FormFieldException("name", "Tag s týmto názvom už existuje (aj vyradený).");
         }
 
         Tag tag = new Tag();
@@ -67,7 +67,7 @@ public class TagService {
         Tag tag = findActiveTag(tagId);
 
         if (tagRepository.existsByNameIgnoreCaseAndIdNot(form.getName().trim(), tagId)) {
-            throw new FormFieldException("name", "Štítok s týmto názvom už existuje (aj vyradený).");
+            throw new FormFieldException("name", "Tag s týmto názvom už existuje (aj vyradený).");
         }
 
         tag.setName(form.getName().trim());
@@ -83,17 +83,17 @@ public class TagService {
     @PreAuthorize("hasRole('COOK')")
     public void restore(Long tagId) {
         Tag tag = tagRepository.findById(tagId)
-                .orElseThrow(() -> new ResourceNotFoundException("Štítok neexistuje."));
+                .orElseThrow(() -> new ResourceNotFoundException("Tag neexistuje."));
 
         tag.restore();
     }
 
     private Tag findActiveTag(Long tagId) {
         Tag tag = tagRepository.findById(tagId)
-                .orElseThrow(() -> new ResourceNotFoundException("Štítok neexistuje."));
+                .orElseThrow(() -> new ResourceNotFoundException("Tag neexistuje."));
 
         if (tag.isDeleted()) {
-            throw new ResourceNotFoundException("Štítok neexistuje.");
+            throw new ResourceNotFoundException("Tag neexistuje.");
         }
 
         return tag;

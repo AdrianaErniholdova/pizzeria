@@ -23,9 +23,15 @@ public class CookController {
     }
 
     @GetMapping
+    public String showDashboard(@AuthenticationPrincipal UserPrincipal principal, Model model) {
+        model.addAttribute("board", processingService.getCookBoard(principal.getId()));
+        return "cook/dashboard";
+    }
+
+    @GetMapping("/orders")
     public String showBoard(@AuthenticationPrincipal UserPrincipal principal, Model model) {
         model.addAttribute("board", processingService.getCookBoard(principal.getId()));
-        return "cook/index";
+        return "cook/orders";
     }
 
     @GetMapping("/board")
@@ -45,7 +51,7 @@ public class CookController {
             redirectAttributes.addFlashAttribute("boardError", e.getMessage());
         }
 
-        return "redirect:/cook";
+        return "redirect:/cook/orders";
     }
 
     @PostMapping("/orders/{orderId}/ready")
@@ -59,6 +65,6 @@ public class CookController {
             redirectAttributes.addFlashAttribute("boardError", e.getMessage());
         }
 
-        return "redirect:/cook";
+        return "redirect:/cook/orders";
     }
 }

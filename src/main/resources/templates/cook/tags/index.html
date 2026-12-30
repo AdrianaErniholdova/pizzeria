@@ -4,14 +4,14 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout}">
 <head>
-    <title>Štítky – Pizzeria Konštantína Filozofa</title>
+    <title>Tagy – Pizzeria Konštantína Filozofa</title>
 </head>
 <body>
 
 <div layout:fragment="content" class="board-section">
     <div class="board-inner manage-inner">
         <div class="manage-head">
-            <h1>Štítky</h1>
+            <h1>Tagy</h1>
             <div class="manage-links">
                 <a class="btn btn-outline-secondary" th:href="@{/cook/pizzas}">Späť na ponuku</a>
             </div>
@@ -25,7 +25,7 @@
                   ? @{/cook/tags}
                   : @{|/cook/tags/${tagForm.id}|}"
               method="post">
-            <h2 class="manage-subtitle" th:text="${tagForm.id == null} ? 'Nový štítok' : 'Úprava štítka'"></h2>
+            <h2 class="manage-subtitle" th:text="${tagForm.id == null} ? 'Nový tag' : 'Úprava tagu'"></h2>
 
             <div class="manage-form-grid">
                 <div>
@@ -46,7 +46,7 @@
         <div class="manage-list">
             <div class="manage-row" th:each="tag : ${tags}">
                 <div class="manage-main">
-                    <div class="manage-title" th:text="${tag.name}">Morské plody</div>
+                    <div class="manage-title" th:text="${tag.name}">Vegánska</div>
                 </div>
                 <div class="manage-actions">
                     <a class="btn btn-outline-secondary" th:href="@{|/cook/tags/${tag.id}/edit|}">Upraviť</a>
@@ -58,7 +58,7 @@
         </div>
 
         <div th:if="${!#lists.isEmpty(retiredTags)}">
-            <h2 class="manage-subtitle">Vyradené štítky</h2>
+            <h2 class="manage-subtitle">Vyradené tagy</h2>
             <div class="manage-list">
                 <div class="manage-row manage-row-retired" th:each="tag : ${retiredTags}">
                     <div class="manage-main">

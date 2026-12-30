@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Pracovný dashboard – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner">
+        <h1>Pracovný dashboard</h1>
+
+        <div class="dash-grid">
+            <a class="dash-card" th:href="@{/cook/orders}">
+                <h2>Objednávky</h2>
+                <p class="dash-number" th:text="${board.newOrders.size()}">0</p>
+                <p class="dash-text">nových objednávok čaká na prípravu</p>
+                <p class="dash-meta">Vo vašej príprave: <span th:text="${board.inPreparation.size()}">0</span></p>
+                <span class="dash-link">Otvoriť objednávky</span>
+            </a>
+
+            <a class="dash-card" th:href="@{/cook/pizzas}">
+                <h2>Pizze</h2>
+                <p class="dash-text">Pridávanie, úprava a vyradenie pízz, ich veľkostí a cien.</p>
+                <span class="dash-link">Spravovať pizze</span>
+            </a>
+
+            <a class="dash-card" th:href="@{/cook/ingredients}">
+                <h2>Suroviny</h2>
+                <p class="dash-text">Zoznam surovín, ich popis a diétny typ.</p>
+                <span class="dash-link">Spravovať suroviny</span>
+            </a>
+
+            <a class="dash-card" th:href="@{/cook/tags}">
+                <h2>Tagy</h2>
+                <p class="dash-text">Tagy na filtrovanie ponuky, napríklad Pikantná alebo Bestseller.</p>
+                <span class="dash-link">Spravovať tagy</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

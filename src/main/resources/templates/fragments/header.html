@@ -37,8 +37,11 @@
 
                 <th:block th:if="${workMode}">
                     <th:block sec:authorize="hasRole('COOK')">
-                        <li class="nav-item"><a class="nav-link" th:href="@{/cook}">Objednávky</a></li>
-                        <li class="nav-item"><a class="nav-link" th:href="@{/cook/pizzas}">Správa ponuky</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/cook}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/cook/orders}">Objednávky</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/cook/pizzas}">Pizze</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/cook/ingredients}">Suroviny</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/cook/tags}">Tagy</a></li>
                     </th:block>
                     <th:block sec:authorize="hasRole('COURIER')">
                         <li class="nav-item"><a class="nav-link" th:href="@{/courier}">Rozvoz</a></li>

@@ -247,7 +247,7 @@ public class PizzaManagementService {
         List<Tag> tags = tagRepository.findByIdInAndDeletedAtIsNull(ids);
 
         if (tags.size() != ids.size()) {
-            throw new FormFieldException("tagIds", "Zvolený štítok neexistuje.");
+            throw new FormFieldException("tagIds", "Zvolený tag neexistuje.");
         }
 
         return new HashSet<>(tags);
