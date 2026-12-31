@@ -44,7 +44,8 @@
                         <li class="nav-item"><a class="nav-link" th:href="@{/cook/tags}">Tagy</a></li>
                     </th:block>
                     <th:block sec:authorize="hasRole('COURIER')">
-                        <li class="nav-item"><a class="nav-link" th:href="@{/courier}">Rozvoz</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/courier}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" th:href="@{/courier/orders}">Objednávky</a></li>
                     </th:block>
                 </th:block>
 

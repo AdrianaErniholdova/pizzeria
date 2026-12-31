@@ -23,9 +23,15 @@ public class CourierController {
     }
 
     @GetMapping
+    public String showDashboard(@AuthenticationPrincipal UserPrincipal principal, Model model) {
+        model.addAttribute("board", processingService.getCourierBoard(principal.getId()));
+        return "courier/dashboard";
+    }
+
+    @GetMapping("/orders")
     public String showBoard(@AuthenticationPrincipal UserPrincipal principal, Model model) {
         model.addAttribute("board", processingService.getCourierBoard(principal.getId()));
-        return "courier/index";
+        return "courier/orders";
     }
 
     @GetMapping("/board")
@@ -45,7 +51,7 @@ public class CourierController {
             redirectAttributes.addFlashAttribute("boardError", e.getMessage());
         }
 
-        return "redirect:/courier";
+        return "redirect:/courier/orders";
     }
 
     @PostMapping("/orders/{orderId}/delivered")
@@ -59,6 +65,6 @@ public class CourierController {
             redirectAttributes.addFlashAttribute("boardError", e.getMessage());
         }
 
-        return "redirect:/courier";
+        return "redirect:/courier/orders";
     }
 }

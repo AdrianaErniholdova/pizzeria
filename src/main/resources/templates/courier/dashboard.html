@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sk"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Pracovný dashboard – Pizzeria Konštantína Filozofa</title>
+</head>
+<body>
+
+<div layout:fragment="content" class="board-section">
+    <div class="board-inner">
+        <h1>Pracovný dashboard</h1>
+
+        <div class="dash-grid">
+            <a class="dash-card" th:href="@{/courier/orders}">
+                <h2>Na rozvoz</h2>
+                <p class="dash-number" th:text="${board.available.size()}">0</p>
+                <p class="dash-text">pripravených objednávok čaká na kuriéra</p>
+                <span class="dash-link">Otvoriť objednávky</span>
+            </a>
+
+            <a class="dash-card" th:href="@{/courier/orders}">
+                <h2>Moje doručenia</h2>
+                <p class="dash-number" th:text="${board.mine.size()}">0</p>
+                <p class="dash-text">objednávok máte práve na rozvoze</p>
+                <span class="dash-link">Zobraziť doručenia</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
