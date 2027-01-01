@@ -2,6 +2,7 @@ package sk.ukf.pizzeria.dto.profile;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import sk.ukf.pizzeria.validation.MaxBytes;
 
 public class ChangePasswordForm {
 
@@ -9,7 +10,8 @@ public class ChangePasswordForm {
     private String currentPassword;
 
     @NotBlank(message = "Nové heslo je povinné.")
-    @Size(min = 8, max = 72, message = "Nové heslo musí mať 8 až 72 znakov.")
+    @Size(min = 8, message = "Nové heslo musí mať aspoň 8 znakov.")
+    @MaxBytes(value = 72, message = "Nové heslo je príliš dlhé (najviac 72 bajtov, znaky s diakritikou zaberajú viac).")
     private String newPassword;
 
     @NotBlank(message = "Zopakujte nové heslo.")

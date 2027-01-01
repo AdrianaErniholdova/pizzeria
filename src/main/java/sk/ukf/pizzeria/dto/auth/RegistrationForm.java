@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import sk.ukf.pizzeria.validation.MaxBytes;
 
 public class RegistrationForm {
 
@@ -21,7 +22,8 @@ public class RegistrationForm {
     private String email;
 
     @NotBlank(message = "Heslo je povinné.")
-    @Size(min = 8, max = 72, message = "Heslo musí mať 8 až 72 znakov.")
+    @Size(min = 8, message = "Heslo musí mať aspoň 8 znakov.")
+    @MaxBytes(value = 72, message = "Heslo je príliš dlhé (najviac 72 bajtov, znaky s diakritikou zaberajú viac).")
     private String password;
 
     @NotBlank(message = "Potvrdenie hesla je povinné.")
