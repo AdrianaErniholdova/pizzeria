@@ -50,8 +50,7 @@
                             <span th:text="|${size.name} (${size.diameterCm} cm)|"></span>
                         </label>
                         <input type="text" class="form-control variant-price" inputmode="decimal"
-                               th:name="|variants[${stat.index}].price|"
-                               th:value="${pizzaForm.variants[stat.index].price}"
+                               th:field="*{variants[__${stat.index}__].price}"
                                th:classappend="${#fields.hasErrors('variants[__${stat.index}__].price')} ? 'is-invalid'"
                                placeholder="8.90">
                         <span class="variant-unit">€</span>
