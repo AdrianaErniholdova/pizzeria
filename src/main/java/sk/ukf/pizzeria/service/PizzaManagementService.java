@@ -179,6 +179,18 @@ public class PizzaManagementService {
             throw new FormFieldException("name", "Pizza s týmto názvom už je v ponuke.");
         }
 
+        List<String> retiredIngredients = pizza.getIngredients().stream()
+                .filter(Ingredient::isDeleted)
+                .map(Ingredient::getName)
+                .sorted()
+                .toList();
+
+        if (!retiredIngredients.isEmpty()) {
+            throw new FormFieldException("ingredientIds",
+                    "Pizzu nejde obnoviť, obsahuje vyradené ingrediencie: " + String.join(", ", retiredIngredients)
+                            + ". Najprv ich obnovte.");
+        }
+
         pizza.restore();
     }
 

@@ -32,6 +32,7 @@
     <section class="offer flex-grow-1" id="ponuka"
              th:classappend="${q != null or selectedTag != null or pizzas.size() < 3} ? 'pt-4'">
         <div class="offer-inner">
+            <div class="auth-alert auth-alert-error" th:if="${cartError}" th:text="${cartError}"></div>
             <div class="offer-head">
                 <h1>Ponuka</h1>
                 <form class="search-form" th:action="@{/pizzas}" method="get">
